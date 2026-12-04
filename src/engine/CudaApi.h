@@ -14,6 +14,16 @@ using CUcontext = struct CUctx_st*;
 using CUstream = struct CUstream_st*;
 using CUarray = struct CUarray_st*;
 using CUgraphicsResource = struct CUgraphicsResource_st*;
+using CUarray_format = int;  // enum CUarray_format_enum (int-sized)
+// FFmpeg >= 9.0's hwcontext_cuda.h embeds this in AVCUDAFramesContext (unused here; layout as cuda.h).
+struct CUDA_ARRAY3D_DESCRIPTOR {
+    size_t Width;
+    size_t Height;
+    size_t Depth;
+    CUarray_format Format;
+    unsigned int NumChannels;
+    unsigned int Flags;
+};
 
 #ifndef CUDA_VERSION
 #define CUDA_VERSION 11000  // lets libavutil/hwcontext_cuda.h use these typedefs instead of cuda.h
